@@ -1,0 +1,353 @@
+/* Full-screen animated mesh gradient — HTML + CSS only */
+
+.mesh-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #000;
+}
+
+.mesh-blobs {
+  position: absolute;
+  inset: -25%;
+  width: 150%;
+  height: 150%;
+}
+
+.blob {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  will-change: transform;
+  transform: translate3d(0, 0, 0) scale(1);
+  mix-blend-mode: screen;
+  backface-visibility: hidden;
+}
+
+/* —— 11 large soft lights (40–70vw, blur 120–250px, opacity 15–40%) —— */
+
+.blob-1 {
+  /* bright pool — lower left */
+  width: 70vw;
+  height: 70vw;
+  top: 38%;
+  left: -22%;
+  background: radial-gradient(circle, #3da0ff 0%, #0078ff 35%, transparent 68%);
+  filter: blur(200px);
+  opacity: 0.72;
+  animation: mesh-a 42s ease-in-out infinite alternate;
+}
+
+.blob-2 {
+  /* upper horizontal band */
+  width: 68vw;
+  height: 52vw;
+  top: -14%;
+  left: 12%;
+  background: radial-gradient(ellipse, #1a7fff 0%, #0052cc 40%, transparent 70%);
+  filter: blur(220px);
+  opacity: 0.64;
+  animation: mesh-b 52s ease-in-out infinite alternate;
+}
+
+.blob-3 {
+  /* center-right crest */
+  width: 58vw;
+  height: 58vw;
+  top: 22%;
+  left: 42%;
+  background: radial-gradient(circle, #4aadff 0%, #0078ff 38%, transparent 68%);
+  filter: blur(190px);
+  opacity: 0.68;
+  animation: mesh-c 36s ease-in-out infinite alternate;
+}
+
+.blob-4 {
+  /* top-right navy */
+  width: 50vw;
+  height: 50vw;
+  top: -16%;
+  left: 62%;
+  background: radial-gradient(circle, #0052cc 0%, #003b8e 45%, transparent 70%);
+  filter: blur(170px);
+  opacity: 0.55;
+  animation: mesh-d 48s ease-in-out infinite alternate;
+}
+
+.blob-5 {
+  /* wide lower mid wash */
+  width: 72vw;
+  height: 48vw;
+  top: 55%;
+  left: 18%;
+  background: radial-gradient(ellipse, #0078ff 0%, #0052cc 42%, transparent 70%);
+  filter: blur(240px);
+  opacity: 0.58;
+  animation: mesh-e 58s ease-in-out infinite alternate;
+}
+
+.blob-6 {
+  /* soft left highlight */
+  width: 46vw;
+  height: 46vw;
+  top: 8%;
+  left: -10%;
+  background: radial-gradient(circle, #5eb8ff 0%, #0078ff 40%, transparent 68%);
+  filter: blur(150px);
+  opacity: 0.5;
+  animation: mesh-f 31s ease-in-out infinite alternate;
+}
+
+.blob-7 {
+  /* right navy depth */
+  width: 56vw;
+  height: 56vw;
+  top: 36%;
+  left: 58%;
+  background: radial-gradient(circle, #0052cc 0%, #003b8e 48%, transparent 70%);
+  filter: blur(185px);
+  opacity: 0.6;
+  animation: mesh-g 45s ease-in-out infinite alternate;
+}
+
+.blob-8 {
+  /* bottom-left spark */
+  width: 42vw;
+  height: 42vw;
+  top: 68%;
+  left: -6%;
+  background: radial-gradient(circle, #4aadff 0%, #0078ff 40%, transparent 68%);
+  filter: blur(130px);
+  opacity: 0.48;
+  animation: mesh-h 27s ease-in-out infinite alternate;
+}
+
+.blob-9 {
+  /* upper mid accent */
+  width: 48vw;
+  height: 40vw;
+  top: 4%;
+  left: 38%;
+  background: radial-gradient(ellipse, #1a7fff 0%, #0052cc 45%, transparent 70%);
+  filter: blur(160px);
+  opacity: 0.52;
+  animation: mesh-i 39s ease-in-out infinite alternate;
+}
+
+.blob-10 {
+  /* silk fold across center */
+  width: 66vw;
+  height: 50vw;
+  top: 42%;
+  left: 4%;
+  background: radial-gradient(ellipse, #0078ff 0%, #0052cc 38%, #003b8e 58%, transparent 72%);
+  filter: blur(230px);
+  opacity: 0.56;
+  animation: mesh-j 55s ease-in-out infinite alternate;
+}
+
+.blob-11 {
+  /* bottom-right fade */
+  width: 44vw;
+  height: 44vw;
+  top: 70%;
+  left: 60%;
+  background: radial-gradient(circle, #0052cc 0%, #003b8e 50%, transparent 68%);
+  filter: blur(155px);
+  opacity: 0.42;
+  animation: mesh-k 33s ease-in-out infinite alternate;
+}
+
+/* Edge vignette — melts into pure black */
+.mesh-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 92% 82% at 50% 48%,
+    transparent 48%,
+    rgba(0, 0, 0, 0.15) 82%,
+    rgba(0, 0, 0, 0.45) 100%
+  );
+  pointer-events: none;
+}
+
+/* Hero glow behind prompt box */
+.mesh-bg::before {
+  content: '';
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 400px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(20, 136, 252, 0.12) 0%,
+    rgba(20, 136, 252, 0.06) 30%,
+    transparent 70%
+  );
+  filter: blur(80px);
+  opacity: 0.8;
+  animation: hero-glow 8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* Subtle dot grid pattern */
+.mesh-bg .dot-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px
+  );
+  background-size: 32px 32px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@keyframes hero-glow {
+  from {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 0.6;
+  }
+}
+
+/* Fine grain ~3.5% */
+.mesh-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* —— Independent ambient motion —— */
+
+@keyframes mesh-a {
+  from {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  to {
+    transform: translate3d(120px, -65px, 0) scale(1.06) rotate(4deg);
+  }
+}
+
+@keyframes mesh-b {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.02) rotate(-2deg);
+  }
+  to {
+    transform: translate3d(-95px, 110px, 0) scale(0.96) rotate(3deg);
+  }
+}
+
+@keyframes mesh-c {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.98) rotate(1deg);
+  }
+  to {
+    transform: translate3d(-140px, -50px, 0) scale(1.07) rotate(-5deg);
+  }
+}
+
+@keyframes mesh-d {
+  from {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  to {
+    transform: translate3d(70px, 100px, 0) scale(1.05) rotate(6deg);
+  }
+}
+
+@keyframes mesh-e {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.01) rotate(-1deg);
+  }
+  to {
+    transform: translate3d(150px, -80px, 0) scale(0.95) rotate(3deg);
+  }
+}
+
+@keyframes mesh-f {
+  from {
+    transform: translate3d(0, 0, 0) scale(1) rotate(2deg);
+  }
+  to {
+    transform: translate3d(85px, 55px, 0) scale(1.08) rotate(-3deg);
+  }
+}
+
+@keyframes mesh-g {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.97) rotate(0deg);
+  }
+  to {
+    transform: translate3d(-80px, 130px, 0) scale(1.04) rotate(5deg);
+  }
+}
+
+@keyframes mesh-h {
+  from {
+    transform: translate3d(0, 0, 0) scale(1) rotate(-3deg);
+  }
+  to {
+    transform: translate3d(60px, -100px, 0) scale(1.06) rotate(2deg);
+  }
+}
+
+@keyframes mesh-i {
+  from {
+    transform: translate3d(0, 0, 0) scale(1.03) rotate(1deg);
+  }
+  to {
+    transform: translate3d(-115px, 50px, 0) scale(0.96) rotate(-4deg);
+  }
+}
+
+@keyframes mesh-j {
+  from {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  to {
+    transform: translate3d(100px, 70px, 0) scale(1.05) rotate(3deg);
+  }
+}
+
+@keyframes mesh-k {
+  from {
+    transform: translate3d(0, 0, 0) scale(0.99) rotate(2deg);
+  }
+  to {
+    transform: translate3d(-55px, -120px, 0) scale(1.07) rotate(-2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .blob-1 { filter: blur(120px); }
+  .blob-2 { filter: blur(130px); }
+  .blob-3 { filter: blur(120px); }
+  .blob-4 { filter: blur(110px); }
+  .blob-5 { filter: blur(140px); }
+  .blob-6 { filter: blur(100px); }
+  .blob-7 { filter: blur(120px); }
+  .blob-8 { filter: blur(100px); }
+  .blob-9 { filter: blur(110px); }
+  .blob-10 { filter: blur(135px); }
+  .blob-11 { filter: blur(105px); }
+}
